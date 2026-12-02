@@ -34,7 +34,7 @@ composer require thewirecutter/paapi5-php-sdk
 ## Requirements
 
 - PHP 8.1 or greater
-- Guzzle 7.3+
+- Guzzle 7.3+ or 8.x
 - Amazon Creators API credentials: Client ID, Client Secret, and Version
 
 ## Authentication
