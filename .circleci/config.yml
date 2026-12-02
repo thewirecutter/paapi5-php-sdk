@@ -18,7 +18,9 @@ jobs:
         steps:
             - checkout
 
-            - run: composer install --prefer-dist --no-interaction --no-scripts
+            - run: composer require "guzzlehttp/guzzle:^7.3" --no-update --no-interaction
+
+            - run: composer update --prefer-dist --no-interaction --no-scripts
 
             - run: composer phpcs
 
