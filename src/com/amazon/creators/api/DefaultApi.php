@@ -54,7 +54,6 @@ use Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseCon
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent;
 use GuzzleHttp\Promise\PromiseInterface;
-use GuzzleHttp\Utils;
 
 /**
  * DefaultApi Class Doc Comment
@@ -264,6 +263,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetBrowseNodesResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent
      */
     public function getBrowseNodes(string $xMarketplace, GetBrowseNodesRequestContent $getBrowseNodesRequestContent, string $contentType = self::contentTypes['getBrowseNodes'][0]): mixed
@@ -281,6 +281,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return array of \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetBrowseNodesResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBrowseNodesWithHttpInfo(string $xMarketplace, GetBrowseNodesRequestContent $getBrowseNodesRequestContent, string $contentType = self::contentTypes['getBrowseNodes'][0]): array
@@ -448,6 +449,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrowseNodes'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getBrowseNodesAsync(string $xMarketplace, GetBrowseNodesRequestContent $getBrowseNodesRequestContent, string $contentType = self::contentTypes['getBrowseNodes'][0]): PromiseInterface
@@ -468,6 +470,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrowseNodes'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getBrowseNodesAsyncWithHttpInfo(string $xMarketplace, GetBrowseNodesRequestContent $getBrowseNodesRequestContent, string $contentType = self::contentTypes['getBrowseNodes'][0]): PromiseInterface
@@ -519,6 +522,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrowseNodes'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Psr7\Request
      */
     public function getBrowseNodesRequest(string $xMarketplace, GetBrowseNodesRequestContent $getBrowseNodesRequestContent, string $contentType = self::contentTypes['getBrowseNodes'][0]): Request
@@ -573,7 +577,7 @@ class DefaultApi
         if (isset($getBrowseNodesRequestContent)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($getBrowseNodesRequestContent));
+                $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($getBrowseNodesRequestContent), JSON_THROW_ON_ERROR);
             } else {
                 $httpBody = $getBrowseNodesRequestContent;
             }
@@ -593,7 +597,7 @@ class DefaultApi
                 $httpBody = new MultipartStream($multipartContents);
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -632,6 +636,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetFeedResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent
      */
     public function getFeed(string $xMarketplace, GetFeedRequestContent $getFeedRequestContent, string $contentType = self::contentTypes['getFeed'][0]): mixed
@@ -649,6 +654,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return array of \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetFeedResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent, HTTP status code, HTTP response headers (array of strings)
      */
     public function getFeedWithHttpInfo(string $xMarketplace, GetFeedRequestContent $getFeedRequestContent, string $contentType = self::contentTypes['getFeed'][0]): array
@@ -816,6 +822,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFeed'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getFeedAsync(string $xMarketplace, GetFeedRequestContent $getFeedRequestContent, string $contentType = self::contentTypes['getFeed'][0]): PromiseInterface
@@ -836,6 +843,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFeed'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getFeedAsyncWithHttpInfo(string $xMarketplace, GetFeedRequestContent $getFeedRequestContent, string $contentType = self::contentTypes['getFeed'][0]): PromiseInterface
@@ -887,6 +895,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getFeed'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Psr7\Request
      */
     public function getFeedRequest(string $xMarketplace, GetFeedRequestContent $getFeedRequestContent, string $contentType = self::contentTypes['getFeed'][0]): Request
@@ -941,7 +950,7 @@ class DefaultApi
         if (isset($getFeedRequestContent)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($getFeedRequestContent));
+                $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($getFeedRequestContent), JSON_THROW_ON_ERROR);
             } else {
                 $httpBody = $getFeedRequestContent;
             }
@@ -961,7 +970,7 @@ class DefaultApi
                 $httpBody = new MultipartStream($multipartContents);
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -1000,6 +1009,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetItemsResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent
      */
     public function getItems(string $xMarketplace, GetItemsRequestContent $getItemsRequestContent, string $contentType = self::contentTypes['getItems'][0]): mixed
@@ -1017,6 +1027,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return array of \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetItemsResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent, HTTP status code, HTTP response headers (array of strings)
      */
     public function getItemsWithHttpInfo(string $xMarketplace, GetItemsRequestContent $getItemsRequestContent, string $contentType = self::contentTypes['getItems'][0]): array
@@ -1184,6 +1195,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getItemsAsync(string $xMarketplace, GetItemsRequestContent $getItemsRequestContent, string $contentType = self::contentTypes['getItems'][0]): PromiseInterface
@@ -1204,6 +1216,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getItemsAsyncWithHttpInfo(string $xMarketplace, GetItemsRequestContent $getItemsRequestContent, string $contentType = self::contentTypes['getItems'][0]): PromiseInterface
@@ -1255,6 +1268,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Psr7\Request
      */
     public function getItemsRequest(string $xMarketplace, GetItemsRequestContent $getItemsRequestContent, string $contentType = self::contentTypes['getItems'][0]): Request
@@ -1309,7 +1323,7 @@ class DefaultApi
         if (isset($getItemsRequestContent)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($getItemsRequestContent));
+                $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($getItemsRequestContent), JSON_THROW_ON_ERROR);
             } else {
                 $httpBody = $getItemsRequestContent;
             }
@@ -1329,7 +1343,7 @@ class DefaultApi
                 $httpBody = new MultipartStream($multipartContents);
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -1368,6 +1382,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetReportResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent
      */
     public function getReport(string $xMarketplace, GetReportRequestContent $getReportRequestContent, string $contentType = self::contentTypes['getReport'][0]): mixed
@@ -1385,6 +1400,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return array of \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetReportResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent, HTTP status code, HTTP response headers (array of strings)
      */
     public function getReportWithHttpInfo(string $xMarketplace, GetReportRequestContent $getReportRequestContent, string $contentType = self::contentTypes['getReport'][0]): array
@@ -1552,6 +1568,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getReportAsync(string $xMarketplace, GetReportRequestContent $getReportRequestContent, string $contentType = self::contentTypes['getReport'][0]): PromiseInterface
@@ -1572,6 +1589,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getReportAsyncWithHttpInfo(string $xMarketplace, GetReportRequestContent $getReportRequestContent, string $contentType = self::contentTypes['getReport'][0]): PromiseInterface
@@ -1623,6 +1641,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Psr7\Request
      */
     public function getReportRequest(string $xMarketplace, GetReportRequestContent $getReportRequestContent, string $contentType = self::contentTypes['getReport'][0]): Request
@@ -1677,7 +1696,7 @@ class DefaultApi
         if (isset($getReportRequestContent)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($getReportRequestContent));
+                $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($getReportRequestContent), JSON_THROW_ON_ERROR);
             } else {
                 $httpBody = $getReportRequestContent;
             }
@@ -1697,7 +1716,7 @@ class DefaultApi
                 $httpBody = new MultipartStream($multipartContents);
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -1736,6 +1755,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetVariationsResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent
      */
     public function getVariations(string $xMarketplace, GetVariationsRequestContent $getVariationsRequestContent, string $contentType = self::contentTypes['getVariations'][0]): mixed
@@ -1753,6 +1773,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return array of \Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetVariationsResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent, HTTP status code, HTTP response headers (array of strings)
      */
     public function getVariationsWithHttpInfo(string $xMarketplace, GetVariationsRequestContent $getVariationsRequestContent, string $contentType = self::contentTypes['getVariations'][0]): array
@@ -1920,6 +1941,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getVariations'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getVariationsAsync(string $xMarketplace, GetVariationsRequestContent $getVariationsRequestContent, string $contentType = self::contentTypes['getVariations'][0]): PromiseInterface
@@ -1940,6 +1962,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getVariations'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function getVariationsAsyncWithHttpInfo(string $xMarketplace, GetVariationsRequestContent $getVariationsRequestContent, string $contentType = self::contentTypes['getVariations'][0]): PromiseInterface
@@ -1991,6 +2014,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getVariations'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Psr7\Request
      */
     public function getVariationsRequest(string $xMarketplace, GetVariationsRequestContent $getVariationsRequestContent, string $contentType = self::contentTypes['getVariations'][0]): Request
@@ -2045,7 +2069,7 @@ class DefaultApi
         if (isset($getVariationsRequestContent)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($getVariationsRequestContent));
+                $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($getVariationsRequestContent), JSON_THROW_ON_ERROR);
             } else {
                 $httpBody = $getVariationsRequestContent;
             }
@@ -2065,7 +2089,7 @@ class DefaultApi
                 $httpBody = new MultipartStream($multipartContents);
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -2414,7 +2438,7 @@ class DefaultApi
                 $httpBody = new MultipartStream($multipartContents);
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -2763,7 +2787,7 @@ class DefaultApi
                 $httpBody = new MultipartStream($multipartContents);
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
@@ -2802,6 +2826,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent
      */
     public function searchItems(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): mixed
@@ -2819,6 +2844,7 @@ class DefaultApi
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return array of \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent, HTTP status code, HTTP response headers (array of strings)
      */
     public function searchItemsWithHttpInfo(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): array
@@ -2986,6 +3012,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function searchItemsAsync(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): PromiseInterface
@@ -3006,6 +3033,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
     public function searchItemsAsyncWithHttpInfo(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): PromiseInterface
@@ -3057,6 +3085,7 @@ class DefaultApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
+     * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Psr7\Request
      */
     public function searchItemsRequest(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): Request
@@ -3105,7 +3134,7 @@ class DefaultApi
         if (isset($searchItemsRequestContent)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($searchItemsRequestContent));
+                $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($searchItemsRequestContent), JSON_THROW_ON_ERROR);
             } else {
                 $httpBody = $searchItemsRequestContent;
             }
@@ -3125,7 +3154,7 @@ class DefaultApi
                 $httpBody = new MultipartStream($multipartContents);
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the form parameters
-                $httpBody = Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
             } else {
                 // for HTTP post (form)
                 $httpBody = ObjectSerializer::buildQuery($formParams);
