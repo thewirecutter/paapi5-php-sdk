@@ -165,6 +165,7 @@ class DefaultApiRequestBodyTest extends TestCase
         ]);
 
         $this->expectException(\JsonException::class);
+        $this->expectExceptionCode(JSON_ERROR_UTF8);
 
         $apiInstance->getItemsRequest(self::ANY_MARKETPLACE, $requestContent, self::JSON_CONTENT_TYPE);
     }
