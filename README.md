@@ -22,6 +22,7 @@ We have not changed the API behavior in any way. A listing of our additions and 
 * Added integration tests that run the example scripts and verify they execute without any errors.
 * Added typehints to method signatures where possible (without breaking backwards compatibility).
 * Exposed the `DefaultApi`'s `buildAuthenticatedHeaders()` method as protected so it can be overridden for caching tokens (see below for example).
+* Replaced Guzzle's deprecated `Utils::jsonEncode()` with native `json_encode(..., JSON_THROW_ON_ERROR)` to support Guzzle 8. A request body that cannot be encoded now throws `\JsonException` instead of Guzzle's `InvalidArgumentException`.
 
 ## Installation
 
