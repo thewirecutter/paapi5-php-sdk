@@ -2821,7 +2821,7 @@ class DefaultApi
      * Operation searchItems
      *
      * @param  string $xMarketplace Target Amazon Locale. (required)
-     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent|null $searchItemsRequestContent searchItemsRequestContent (optional)
+     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent $searchItemsRequestContent searchItemsRequestContent (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchItems'] to see the possible values for this operation
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2829,7 +2829,7 @@ class DefaultApi
      * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent
      */
-    public function searchItems(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): mixed
+    public function searchItems(string $xMarketplace, SearchItemsRequestContent $searchItemsRequestContent, string $contentType = self::contentTypes['searchItems'][0]): mixed
     {
         list($response) = $this->searchItemsWithHttpInfo($xMarketplace, $searchItemsRequestContent, $contentType);
         return $response;
@@ -2839,7 +2839,7 @@ class DefaultApi
      * Operation searchItemsWithHttpInfo
      *
      * @param  string $xMarketplace Target Amazon Locale. (required)
-     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent|null $searchItemsRequestContent (optional)
+     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent $searchItemsRequestContent (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchItems'] to see the possible values for this operation
      *
      * @throws \Amazon\CreatorsAPI\v1\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2847,7 +2847,7 @@ class DefaultApi
      * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return array of \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ValidationExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\UnauthorizedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\AccessDeniedExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ResourceNotFoundExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\ThrottleExceptionResponseContent|\Amazon\CreatorsAPI\v1\com\amazon\creators\model\InternalServerExceptionResponseContent, HTTP status code, HTTP response headers (array of strings)
      */
-    public function searchItemsWithHttpInfo(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): array
+    public function searchItemsWithHttpInfo(string $xMarketplace, SearchItemsRequestContent $searchItemsRequestContent, string $contentType = self::contentTypes['searchItems'][0]): array
     {
         $request = $this->searchItemsRequest($xMarketplace, $searchItemsRequestContent, $contentType);
 
@@ -3008,14 +3008,14 @@ class DefaultApi
      * Operation searchItemsAsync
      *
      * @param  string $xMarketplace Target Amazon Locale. (required)
-     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent|null $searchItemsRequestContent (optional)
+     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent $searchItemsRequestContent (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function searchItemsAsync(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): PromiseInterface
+    public function searchItemsAsync(string $xMarketplace, SearchItemsRequestContent $searchItemsRequestContent, string $contentType = self::contentTypes['searchItems'][0]): PromiseInterface
     {
         return $this->searchItemsAsyncWithHttpInfo($xMarketplace, $searchItemsRequestContent, $contentType)
             ->then(
@@ -3029,14 +3029,14 @@ class DefaultApi
      * Operation searchItemsAsyncWithHttpInfo
      *
      * @param  string $xMarketplace Target Amazon Locale. (required)
-     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent|null $searchItemsRequestContent (optional)
+     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent $searchItemsRequestContent (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function searchItemsAsyncWithHttpInfo(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): PromiseInterface
+    public function searchItemsAsyncWithHttpInfo(string $xMarketplace, SearchItemsRequestContent $searchItemsRequestContent, string $contentType = self::contentTypes['searchItems'][0]): PromiseInterface
     {
         $returnType = '\Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsResponseContent';
         $request = $this->searchItemsRequest($xMarketplace, $searchItemsRequestContent, $contentType);
@@ -3081,14 +3081,14 @@ class DefaultApi
      * Create request for operation 'searchItems'
      *
      * @param  string $xMarketplace Target Amazon Locale. (required)
-     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent|null $searchItemsRequestContent (optional)
+     * @param  \Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent $searchItemsRequestContent (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchItems'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @throws \JsonException If the request body cannot be encoded as JSON.
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function searchItemsRequest(string $xMarketplace, ?SearchItemsRequestContent $searchItemsRequestContent = null, string $contentType = self::contentTypes['searchItems'][0]): Request
+    public function searchItemsRequest(string $xMarketplace, SearchItemsRequestContent $searchItemsRequestContent, string $contentType = self::contentTypes['searchItems'][0]): Request
     {
 
         // verify the required parameter 'xMarketplace' is set
@@ -3103,7 +3103,13 @@ class DefaultApi
         if (!preg_match("/.*\\S.*/", $xMarketplace)) {
             throw new \InvalidArgumentException("invalid value for \"xMarketplace\" when calling DefaultApi.searchItems, must conform to the pattern /.*\\S.*/.");
         }
-        
+
+        // verify the required parameter 'searchItemsRequestContent' is set
+        if ($searchItemsRequestContent === null || (is_array($searchItemsRequestContent) && count($searchItemsRequestContent) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $searchItemsRequestContent when calling searchItems'
+            );
+        }
 
 
         $resourcePath = '/catalog/v1/searchItems';

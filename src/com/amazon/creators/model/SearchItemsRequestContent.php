@@ -518,6 +518,9 @@ class SearchItemsRequestContent implements ModelInterface, ArrayAccess, \JsonSer
             $invalidProperties[] = "invalid value for 'minSavingPercent', must be bigger than or equal to 1.";
         }
 
+        if ($this->container['partnerTag'] === null) {
+            $invalidProperties[] = "'partnerTag' can't be null";
+        }
         if (!is_null($this->container['partnerTag']) && (mb_strlen($this->container['partnerTag']) > 64)) {
             $invalidProperties[] = "invalid value for 'partnerTag', the character length must be smaller than or equal to 64.";
         }
@@ -1126,9 +1129,9 @@ class SearchItemsRequestContent implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets partnerTag
      *
-     * @return string|null
+     * @return string
      */
-    public function getPartnerTag(): string|null
+    public function getPartnerTag(): string
     {
         return $this->container['partnerTag'];
     }
@@ -1136,11 +1139,11 @@ class SearchItemsRequestContent implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets partnerTag
      *
-     * @param string|null $partnerTag An alphanumeric token that uniquely identifies a partner. If the value of PartnerType is Associates, enter your Store Id or tracking ID.
+     * @param string $partnerTag Unique Id for a partner. This is used to identify the associate tag for tracking affiliate commissions. Example: 'xyz-20'
      *
      * @return self
      */
-    public function setPartnerTag(?string $partnerTag): self
+    public function setPartnerTag(string $partnerTag): self
     {
         if (is_null($partnerTag)) {
             throw new \InvalidArgumentException('non-nullable partnerTag cannot be null');
