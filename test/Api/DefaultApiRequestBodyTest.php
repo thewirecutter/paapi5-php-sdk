@@ -24,7 +24,9 @@ use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetBrowseNodesRequestContent
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetFeedRequestContent;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetItemsRequestContent;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetReportRequestContent;
+use Amazon\CreatorsAPI\v1\com\amazon\creators\model\FeedType;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetVariationsRequestContent;
+use Amazon\CreatorsAPI\v1\com\amazon\creators\model\ReportType;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
@@ -82,6 +84,20 @@ class DefaultApiRequestBodyTest extends TestCase
                 },
                 '{"feedName":"example-feed.tsv"}',
             ],
+            'getFeed with feedType' => [
+                'getFeed',
+                static function (DefaultApi $api): Request {
+                    return $api->getFeedRequest(
+                        self::ANY_MARKETPLACE,
+                        new GetFeedRequestContent([
+                            'feedName' => 'example-feed.tsv',
+                            'feedType' => FeedType::DEALS_FEEDS,
+                        ]),
+                        self::JSON_CONTENT_TYPE
+                    );
+                },
+                '{"feedName":"example-feed.tsv","feedType":"DEALS_FEEDS"}',
+            ],
             'getItems' => [
                 'getItems',
                 static function (DefaultApi $api): Request {
@@ -106,6 +122,20 @@ class DefaultApiRequestBodyTest extends TestCase
                     );
                 },
                 '{"filename":"example-report.csv"}',
+            ],
+            'getReport with reportType' => [
+                'getReport',
+                static function (DefaultApi $api): Request {
+                    return $api->getReportRequest(
+                        self::ANY_MARKETPLACE,
+                        new GetReportRequestContent([
+                            'filename' => 'example-report.csv',
+                            'reportType' => ReportType::CONNECTIONS,
+                        ]),
+                        self::JSON_CONTENT_TYPE
+                    );
+                },
+                '{"filename":"example-report.csv","reportType":"CREATOR_CONNECTIONS"}',
             ],
             'getVariations' => [
                 'getVariations',
