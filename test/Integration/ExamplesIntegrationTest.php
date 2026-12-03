@@ -193,10 +193,9 @@ class ExamplesIntegrationTest extends TestCase
             $this->markTestSkipped('No feeds available for this account; skipping GetFeed test.');
         }
 
-        $feedName = $feeds[0]->getFeedName();
-
         $request = new GetFeedRequestContent();
-        $request->setFeedName($feedName);
+        $request->setFeedName($feeds[0]->getFeedName());
+        $request->setFeedType($feeds[0]->getFeedType());
 
         $response = self::$api->getFeed(self::$marketplace, $request);
 
