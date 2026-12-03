@@ -18,7 +18,7 @@ jobs:
         steps:
             - checkout
 
-            - run: composer install --prefer-dist --no-interaction --no-scripts
+            - run: composer update --prefer-lowest --prefer-stable --prefer-dist --no-interaction --no-scripts
 
             - run: composer phpcs
 
