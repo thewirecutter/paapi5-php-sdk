@@ -27,6 +27,7 @@ use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetReportRequestContent;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetVariationsRequestContent;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent;
 use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Request;
 use PHPUnit\Framework\TestCase;
 
 class DefaultApiRequestBodyTest extends TestCase
@@ -51,14 +52,14 @@ class DefaultApiRequestBodyTest extends TestCase
     /**
      * Provide the operation name, a closure building the request, and the expected JSON body for each builder.
      *
-     * @return array<string, array{0: string, 1: callable(DefaultApi): \GuzzleHttp\Psr7\Request, 2: string}>
+     * @return array<string, array{0: string, 1: callable(DefaultApi): Request, 2: string}>
      */
     public static function requestBodyProvider(): array
     {
         return [
             'getBrowseNodes' => [
                 'getBrowseNodes',
-                static function (DefaultApi $api) {
+                static function (DefaultApi $api): Request {
                     return $api->getBrowseNodesRequest(
                         self::ANY_MARKETPLACE,
                         new GetBrowseNodesRequestContent([
@@ -72,7 +73,7 @@ class DefaultApiRequestBodyTest extends TestCase
             ],
             'getFeed' => [
                 'getFeed',
-                static function (DefaultApi $api) {
+                static function (DefaultApi $api): Request {
                     return $api->getFeedRequest(
                         self::ANY_MARKETPLACE,
                         new GetFeedRequestContent(['feedName' => 'example-feed.tsv']),
@@ -83,7 +84,7 @@ class DefaultApiRequestBodyTest extends TestCase
             ],
             'getItems' => [
                 'getItems',
-                static function (DefaultApi $api) {
+                static function (DefaultApi $api): Request {
                     return $api->getItemsRequest(
                         self::ANY_MARKETPLACE,
                         new GetItemsRequestContent([
@@ -97,7 +98,7 @@ class DefaultApiRequestBodyTest extends TestCase
             ],
             'getReport' => [
                 'getReport',
-                static function (DefaultApi $api) {
+                static function (DefaultApi $api): Request {
                     return $api->getReportRequest(
                         self::ANY_MARKETPLACE,
                         new GetReportRequestContent(['filename' => 'example-report.csv']),
@@ -108,7 +109,7 @@ class DefaultApiRequestBodyTest extends TestCase
             ],
             'getVariations' => [
                 'getVariations',
-                static function (DefaultApi $api) {
+                static function (DefaultApi $api): Request {
                     return $api->getVariationsRequest(
                         self::ANY_MARKETPLACE,
                         new GetVariationsRequestContent([
@@ -122,7 +123,7 @@ class DefaultApiRequestBodyTest extends TestCase
             ],
             'searchItems' => [
                 'searchItems',
-                static function (DefaultApi $api) {
+                static function (DefaultApi $api): Request {
                     return $api->searchItemsRequest(
                         self::ANY_MARKETPLACE,
                         new SearchItemsRequestContent([
