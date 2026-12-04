@@ -24,6 +24,7 @@ use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetFeedRequestContent;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetItemsRequestContent;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetReportRequestContent;
 use Amazon\CreatorsAPI\v1\com\amazon\creators\model\GetVariationsRequestContent;
+use Amazon\CreatorsAPI\v1\com\amazon\creators\model\SearchItemsRequestContent;
 use GuzzleHttp\Client;
 use PHPUnit\Framework\TestCase;
 
@@ -318,7 +319,7 @@ class DefaultApiTest extends TestCase
         $config = new Configuration();
         $apiInstance = new DefaultApi(new Client(), $config);
         try {
-            $apiInstance->searchItems(self::ANY_MARKETPLACE, null);
+            $apiInstance->searchItems(self::ANY_MARKETPLACE, new SearchItemsRequestContent());
         } catch (\InvalidArgumentException $exception) {
             $this->assertStringContainsString('Missing OAuth2 configuration', $exception->getMessage());
             return;
@@ -331,7 +332,7 @@ class DefaultApiTest extends TestCase
         $config = new Configuration();
         $apiInstance = new DefaultApi(new Client(), $config);
         try {
-            $apiInstance->searchItemsWithHttpInfo(self::ANY_MARKETPLACE, null);
+            $apiInstance->searchItemsWithHttpInfo(self::ANY_MARKETPLACE, new SearchItemsRequestContent());
         } catch (\InvalidArgumentException $exception) {
             $this->assertStringContainsString('Missing OAuth2 configuration', $exception->getMessage());
             return;
@@ -344,7 +345,7 @@ class DefaultApiTest extends TestCase
         $config = new Configuration();
         $apiInstance = new DefaultApi(new Client(), $config);
         try {
-            $promise = $apiInstance->searchItemsAsync(self::ANY_MARKETPLACE, null);
+            $promise = $apiInstance->searchItemsAsync(self::ANY_MARKETPLACE, new SearchItemsRequestContent());
             $promise->wait();
         } catch (\InvalidArgumentException $exception) {
             $this->assertStringContainsString('Missing OAuth2 configuration', $exception->getMessage());
@@ -358,7 +359,7 @@ class DefaultApiTest extends TestCase
         $config = new Configuration();
         $apiInstance = new DefaultApi(new Client(), $config);
         try {
-            $promise = $apiInstance->searchItemsAsyncWithHttpInfo(self::ANY_MARKETPLACE, null);
+            $promise = $apiInstance->searchItemsAsyncWithHttpInfo(self::ANY_MARKETPLACE, new SearchItemsRequestContent());
             $promise->wait();
         } catch (\InvalidArgumentException $exception) {
             $this->assertStringContainsString('Missing OAuth2 configuration', $exception->getMessage());

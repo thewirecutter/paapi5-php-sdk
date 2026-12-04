@@ -12,6 +12,11 @@ This repository contains the open source PHP SDK that allows you to access the [
 
 This is a near-identical public copy of [Amazon's provided Creators API PHP SDK](https://affiliate-program.amazon.com/creatorsapi), as their version is not available through Packagist. The Composer package name remains `thewirecutter/paapi5-php-sdk` for backwards compatibility with existing consumers.
 
+This copy mirrors Amazon's Creators API PHP SDK 1.3.0. Two 1.3.0 changes can affect existing callers:
+
+* `searchItems()` and its variants now require a `SearchItemsRequestContent` argument, and `SearchItemsRequestContent` now reports a missing `partnerTag` as invalid.
+* The `Authorization` header now always carries the `Version` suffix (`Bearer {token}, Version {version}`), including for 3.x credentials, which previously sent `Bearer {token}` alone. Anyone overriding `buildAuthenticatedHeaders()` should match.
+
 We have not changed the API behavior in any way. A listing of our additions and changes are provided below, which primarily enforce a code-sniff standard and support running an continuous integration pipeline.
 
 ### Changes from Amazon
@@ -133,10 +138,6 @@ class CachedApi extends DefaultApi
     {
         $token   = $this->cachingTokenManager->getToken(); // This will use the cached token if available, or fetch a new one if not.
         $version = $this->config->getVersion();
-
-        if (str_starts_with($version, '3.')) {
-            return ['Authorization' => "Bearer {$token}"];
-        }
 
         return ['Authorization' => "Bearer {$token}, Version {$version}"];
     }
